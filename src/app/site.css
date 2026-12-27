@@ -55,11 +55,32 @@ a { color: var(--purple); text-underline-offset: .22em; text-decoration-thicknes
 .hero-text h1 { max-width: 11ch; font-size: clamp(3.1rem, 8.4vw, 6.9rem); line-height: .98; }
 .hero-text > p { max-width: 34rem; font-size: 1.2rem; margin-top: 1.5rem; }
 .acts { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
-.sun { position: absolute; right: max(-4rem, calc(50% - 41rem)); bottom: -15rem; width: clamp(30rem, 48vw, 42rem); height: auto; animation: rise 1.8s cubic-bezier(.16, .8, .3, 1) both, turn 160s linear infinite; }
-@keyframes rise { from { translate: 0 60%; } to { translate: 0 0; } }
+.sun { position: absolute; right: max(-4rem, calc(50% - 41rem)); bottom: -15rem; width: clamp(30rem, 48vw, 42rem); aspect-ratio: 1; translate: 0 calc(var(--y, 0) * -.28px); }
+.sun img, .head-sun img, .horizon-sun img { display: block; width: 100%; height: 100%; }
+.sun-live { display: block; width: 100%; height: 100%; }
+.dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Açılış: güneş ufkun altından dönerek doğar, ardından ağır ağır dönmeyi sürdürür */
+.sun img { animation: dawn 2.6s cubic-bezier(.2, .75, .25, 1) both, turn 70s linear 2.6s infinite; }
+.head-sun img { animation: dawn 1.8s cubic-bezier(.2, .75, .25, 1) both, turn 70s linear 1.8s infinite; }
+@keyframes dawn { from { translate: 0 75%; transform: rotate(-150deg); } to { translate: 0 0; transform: none; } }
 @keyframes turn { to { rotate: 360deg; } }
-.hero-land { position: relative; height: clamp(15rem, 40vh, 26rem); }
-.hero-land img { width: 100%; height: 100%; object-fit: cover; }
+.hero-text > * { animation: text-in .9s cubic-bezier(.2, .75, .25, 1) both; }
+.hero-text > :nth-child(2) { animation-delay: .25s; } .hero-text > :nth-child(3) { animation-delay: .45s; }
+@keyframes text-in { from { opacity: 0; translate: 0 1.6rem; } }
+.hero-land { overflow: hidden; }
+.hero-land img { transform-origin: 50% 0; animation: drift 24s ease-in-out infinite alternate; }
+@keyframes drift { from { scale: 1.02; } to { scale: 1.14; translate: -2.5% 0; } }
+
+/* Menüden dökülen güneş tozu ve kaydırdıkça beliren bölümler */
+.nav-dust { position: absolute; left: 0; top: 0; width: 100%; height: 20rem; pointer-events: none; }
+.reveal { opacity: 0; translate: 0 2.2rem; }
+.reveal.in { opacity: 1; translate: 0 0; transition: opacity .8s ease var(--d, 0ms), translate .9s cubic-bezier(.2, .75, .25, 1) var(--d, 0ms); }
+.gallery figure > img, .team img, .svc-list img, .strip img { transition: scale .7s; }
+.gallery figure, .strip figure, .svc-list figure { overflow: hidden; }
+.strip figure:hover img, :is(.gallery, .svc-list) figure:hover > img { scale: 1.04; }
+/* Kumaş görselinin üst kenarı saydamdır, güneşin önüne biner */
+.hero-land { position: relative; height: clamp(17rem, 46vh, 29rem); margin-top: clamp(-6rem, -10vw, -4rem); pointer-events: none; }
+.hero-land img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 @media (max-width: 899px) {
   .hero-sky { padding-bottom: 9.5rem; align-items: flex-start; }
   .hero-text { padding-bottom: 1rem; }
@@ -81,12 +102,15 @@ a:hover > .shot img, a.shot:hover img { scale: 1.035; }
 .film .wrap { display: grid; grid-template-columns: 4fr 8fr; gap: 2rem clamp(2rem, 4vw, 4rem); align-items: center; }
 .film-text p { margin-top: 1rem; }
 .video { position: relative; aspect-ratio: 16 / 9; background: #000; }
-.video iframe, .video button, .video img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; object-fit: cover; }
+.video iframe, .video button, .video img, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; object-fit: cover; }
 .video button { cursor: pointer; background: #000; }
 .play { position: absolute; inset: 0; margin: auto; width: 4.6rem; height: 4.6rem; display: grid; place-items: center; background: var(--gold); color: var(--black); border-radius: 50%; }
 .strip-sec { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .strip { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: clamp(10rem, 19vw, 16rem); gap: .7rem; }
 .strip figure:first-child { grid-row: span 2; }
+.strip a { display: block; height: 100%; }
+.strip a:focus-visible { outline-offset: -4px; }
+.gallery figure { scroll-margin-top: 7rem; }
 .strip img { width: 100%; height: 100%; object-fit: cover; }
 .contact-band { background: var(--purple); color: var(--cream); padding-block: clamp(3.5rem, 7vw, 5.5rem); }
 .contact-band .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); }
@@ -103,7 +127,7 @@ a[href^="tel:"] { white-space: nowrap; }
 .page-head .wrap { position: relative; }
 .page-head h1 { max-width: 20ch; }
 .page-head h1 + p { max-width: 38rem; margin: 1.1rem 0 0; font-size: 1.2rem; }
-.head-sun { position: absolute; width: 25rem; right: max(-7rem, calc(50% - 40rem)); bottom: -13rem; }
+.head-sun { position: absolute; aspect-ratio: 1; translate: 0 calc(var(--y, 0) * -.2px); width: 25rem; right: max(-7rem, calc(50% - 40rem)); bottom: -13rem; }
 @media (max-width: 899px) { .head-sun { width: 15rem; right: -5rem; bottom: -8.5rem; } .page-head { padding-bottom: 5.5rem; } .post .page-head { padding-bottom: 3rem; } }
 .nf { min-height: 60vh; }
 .rich > :last-child { margin-bottom: 0; }
@@ -183,11 +207,19 @@ a[href^="tel:"] { white-space: nowrap; }
 .foot { background: var(--black); color: #d9d2c6; padding-block: 3.5rem 1.5rem; }
 .foot a { color: inherit; text-decoration: none; } .foot a:hover { color: var(--gold); }
 .foot-in { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: 2.5rem; }
-.foot img { height: 4.4rem; width: auto; margin-left: -.6rem; }
+.foot-in img { height: 4.4rem; width: auto; margin-left: -.6rem; }
 .foot-slogan { font: 600 1.7rem/1.2 var(--head), serif; color: var(--gold); margin: .6rem 0 .5rem; }
 .foot ul { list-style: none; columns: 2; } .foot li a { display: inline-block; padding: .3rem 0; }
 .foot address { font-style: normal; line-height: 1.9; }
-.foot-note { margin-top: 2.5rem; margin-bottom: 0; font-size: .95rem; color: #aba396; }
+/* Üstteki 8rem boşluk, güneş havalanınca kesilmesin diye */
+.horizon { --rise: 1; --sun: clamp(18rem, 38vw, 28rem); --land: clamp(11rem, 24vw, 17rem); position: relative; height: calc(var(--land) + 8rem); overflow: hidden; margin-top: -6.5rem; border-bottom: 2px solid var(--gold); pointer-events: none; }
+.horizon-btn { position: absolute; left: 50%; bottom: 0; height: calc(var(--land) * .82); width: var(--sun); margin-left: calc(var(--sun) / -2); padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 50% 50% 0 0; }
+.horizon-sun { display: block; width: var(--sun); aspect-ratio: 1; translate: 0 calc((1 - var(--rise)) * 85%); transition: translate .5s ease-out; }
+.horizon-lift { display: block; rotate: calc(var(--rise) * 120deg); transition: translate .7s cubic-bezier(.3, 1.5, .5, 1), rotate .9s ease-out, filter .5s; }
+.horizon-btn:is(:hover, :focus-visible) .horizon-lift { translate: 0 -20%; rotate: calc(var(--rise) * 120deg + 50deg); filter: drop-shadow(0 0 2.2rem rgb(255 199 46 / .55)); }
+.horizon-btn:active .horizon-lift { translate: 0 -34%; }
+.horizon-sun img { animation: turn 45s linear infinite; }
+.foot-note { margin-top: 1.4rem; margin-bottom: 0; font-size: .95rem; color: #aba396; }
 
 @media (max-width: 799px) {
   .about, .film .wrap, .contact-band .wrap, .svc-list section, .articles article, .contact, .foot-in { grid-template-columns: minmax(0, 1fr); }

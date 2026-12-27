@@ -7,7 +7,7 @@ import { isType, t, TYPES, type Item } from "@/lib/schema";
 const when = (s: string) => new Date(s).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const enMissing = (i: Item) => TYPES[i.type].fields.some((f) => {
   const v = i.data[f.key];
-  return f.loc && v && typeof v === "object" && v.tr && !v.en;
+  return f.loc && f.kind !== "url" && v && typeof v === "object" && v.tr && !v.en;
 });
 export default async function Page({ params }: { params: Promise<{ type: string }> }) {
   await requireAdmin();
@@ -28,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ type: string 
             {photos && <td>{src ? <img className="thumb" src={src} alt="" loading="lazy" /> : <span className="thumb none">{isVideo ? "Video" : "Yok"}</span>}</td>}
             <td><Link href={href}>{t(i.data, key, "tr")}</Link></td>
             <td>{t(i.data, key, "en")}</td>
-            <td>{!i.published ? "Gizli" : isVideo && !t(i.data, "video", "tr") ? "Video linki bekliyor" : enMissing(i) ? "İngilizcesi eksik" : "Yayında"}</td>
+            <td>{!i.published ? "Gizli" : isVideo && !t(i.data, "video", "tr") ? "Video bağlantısı bekliyor" : enMissing(i) ? "İngilizcesi eksik" : "Yayında"}</td>
             <td>{when(i.updated_at)}</td>
             <td><Link className="btn small" href={href}>Düzenle</Link></td>
           </tr>;

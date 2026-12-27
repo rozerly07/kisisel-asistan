@@ -5,8 +5,11 @@ import type { Item, ItemType } from "./schema";
 
 declare global {
   var __sql: postgres.Sql | undefined;
-  var __ready: Promise<void> | undefined;
+  var __ready: { version: string; done: Promise<void> } | undefined;
 }
+
+/** Başlangıç içeriği güncellendiğinde artırılır: kurulum adımı yeniden çalışır, önbellek yenilenir. */
+export const DATA_VERSION = "v3";
 
 function client() {
   const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
@@ -34,18 +37,42 @@ async function init(sql: postgres.Sql) {
       for (const s of SEED) {
         await tx`insert into items (type, slug, sort, published, data) values (${s.type}, ${s.slug}, ${s.sort}, ${s.published}, ${tx.json(s.data)})`;
       }
-      await tx`insert into meta values ('seeded', now()::text)`;
+      await tx`insert into meta values ('seeded', now()::text), ('v2', now()::text), ('v3', now()::text)`;
+    }
+    // Daha önce kurulmuş veritabanlarına yeni adresi, haritayı ve videoyu ekler; panelden değiştirilmiş değerlere dokunmaz.
+    const [v2] = await tx`select 1 from meta where key = 'v2'`;
+    if (!v2) {
+      const video = "/video/roze-tanitim.mp4";
+      const settings = SEED.find((s) => s.type === "ayar")!.data;
+      await tx`update items set data = data || ${tx.json({ harita: settings.harita })} where type = 'ayar' and data->>'harita' = 'Merter, Güngören, İstanbul'`;
+      await tx`update items set data = data || ${tx.json({ adres: settings.adres })} where type = 'ayar' and data->'adres'->>'tr' = 'Merter, Güngören / İstanbul'`;
+      await tx`update items set data = replace(replace(data::text, 'Merter''deki ofisimizde', 'Beyoğlu''ndaki ofisimizde'), 'In our Merter office', 'In our Beyoğlu office')::jsonb where type = 'sayfa' and slug = 'kurumsal'`;
+      await tx`update items set data = data || ${tx.json({ video })} where type = 'sayfa' and slug = 'anasayfa' and data->>'video' = ''`;
+      await tx`update items set data = data || ${tx.json({ video })} where type = 'galeri' and data->>'video' = '' and data->>'gorsel' = '' and data->'baslik'->>'tr' = 'Tanıtım filmimiz'`;
+      await tx`insert into meta values ('v2', now()::text)`;
+    }
+    // Anasayfanın yeni görseli ve iki dilde tanıtım videosu; panelden değiştirilenlere dokunmaz.
+    const [v3] = await tx`select 1 from meta where key = 'v3'`;
+    if (!v3) {
+      const { gorsel, gorsel_alt } = SEED.find((s) => s.slug === "anasayfa")!.data;
+      await tx`update items set data = data || ${tx.json({ gorsel, gorsel_alt })} where type = 'sayfa' and slug = 'anasayfa' and data->>'gorsel' = '/gorseller/anasayfa.jpg'`;
+      const video = { tr: "/video/roze-tanitim.mp4", en: "/video/roze-tanitim-en.mp4" };
+      await tx`update items set data = data || ${tx.json({ video })} where data->>'video' = ${video.tr}`;
+      await tx`insert into meta values ('v3', now()::text)`;
     }
   });
 }
 
 export async function db() {
   const sql = client();
-  globalThis.__ready ??= init(sql).catch((e) => {
-    globalThis.__ready = undefined;
-    throw e;
-  });
-  await globalThis.__ready;
+  if (globalThis.__ready?.version !== DATA_VERSION) {
+    const done = init(sql).catch((e) => {
+      globalThis.__ready = undefined;
+      throw e;
+    });
+    globalThis.__ready = { version: DATA_VERSION, done };
+  }
+  await globalThis.__ready!.done;
   return sql;
 }
 

@@ -5,6 +5,7 @@ import type { Data, ItemType } from "./schema";
 
 type Seed = { type: ItemType; slug: string; sort: number; published: boolean; data: Data };
 const L = (tr: string, en: string) => ({ tr: tr.trim(), en: en.trim() });
+const FILM = L("/video/roze-tanitim.mp4", "/video/roze-tanitim-en.mp4");
 const g = (name: string) => `/gorseller/${name}.jpg`;
 
 const page = (slug: string, sort: number, data: Data): Seed => ({ type: "sayfa", slug, sort, published: true, data });
@@ -18,11 +19,11 @@ export const SEED: Seed[] = [
       firma: L("Roze Danışmanlık", "Roze Consulting"),
       slogan: L("Markanız dünyaya doğsun", "Let your brand rise worldwide"),
       tanim: L("Tekstil ve hazır giyim markalarına Turquality danışmanlığı.", "Turquality consulting for textile and ready-to-wear brands."),
-      adres: L("Merter, Güngören / İstanbul", "Merter, Güngören / Istanbul, Türkiye"),
+      adres: L("Kılıçali Paşa Mah. Tophane İskele Cad. No: 1/1, 34433 Beyoğlu / İstanbul", "Kılıçali Paşa Mah. Tophane İskele Cad. No: 1/1, 34433 Beyoğlu / Istanbul, Türkiye"),
       saatler: L("Hafta içi 09.00 - 18.00", "Weekdays 09:00 - 18:00"),
       telefon: "+90 (212) 000 00 00",
       eposta: "",
-      harita: "Merter, Güngören, İstanbul",
+      harita: "İstanbul Modern, Beyoğlu, İstanbul",
       dipnot: L("", ""),
     },
   },
@@ -39,9 +40,9 @@ export const SEED: Seed[] = [
 <p>Turquality, Türk markalarının yurt dışı harcamalarının bir bölümünü karşılayan bir devlet destek programıdır. Biz bu programın dilini atölyenin diline çeviririz.</p>`,
       `<p>Roze Consulting works with a single industry: textiles and ready-to-wear. From womenswear to home textiles, from bridal gowns to sportswear, we stand beside manufacturers who want to grow abroad under their own brand.</p>
 <p>Turquality is a state support programme that covers part of what Turkish brands spend abroad. We translate the language of that programme into the language of the workshop.</p>`),
-    gorsel: g("anasayfa"),
-    gorsel_alt: L("Yan yana dizilmiş renkli iplik makaraları", "Colourful spools of thread side by side"),
-    video: "",
+    gorsel: "/gorseller/anasayfa-ipek.webp",
+    gorsel_alt: L("Işık alan siyah ve altın renkli ipek kumaş kıvrımları", "Folds of black and gold silk catching the light"),
+    video: FILM,
     video_baslik: L("Atölyeden dünya vitrinine", "From the workshop to the world's shop windows"),
     video_metin: L("Bir markanın yurt dışı yolculuğunu tanıtım filmimizde izleyin.", "Watch a brand's journey abroad in our introductory film."),
   }),
@@ -53,7 +54,7 @@ export const SEED: Seed[] = [
     bolum_baslik: L("Hikâyemiz", "Our story"),
     metin: L(
       `<p>Roze Danışmanlık, iyi üretim yapan ama adını yurt dışında duyuramayan markalar için kuruldu. Türkiye'nin kumaşı ve dikişi dünyanın her yerinde satılıyor, etikette ise çoğu zaman başka bir isim yazıyor. Biz o etikette üreticinin kendi adını görmek istiyoruz.</p>
-<p>Merter'deki ofisimizde marka stratejisi, ihracat ve destek mevzuatı bir arada yürür. Dosyayı hazırlayan kişi atölyeyi de gezer, koleksiyonu da görür.</p>
+<p>Beyoğlu'ndaki ofisimizde marka stratejisi, ihracat ve destek mevzuatı bir arada yürür. Dosyayı hazırlayan kişi atölyeyi de gezer, koleksiyonu da görür.</p>
 <h2>Kimlerle çalışıyoruz?</h2>
 <ul>
 <li>Kadın, erkek ve çocuk giyim markaları</li>
@@ -88,7 +89,7 @@ export const SEED: Seed[] = [
 <li>Harcamalar yapıldıkça ödeme belgeleriyle destek başvuruları sunulur.</li>
 </ol>`,
       `<p>Roze Consulting was founded for brands that make excellent products but have not made their name heard abroad. Turkish fabric and tailoring are sold all over the world, yet the label often carries someone else's name. We want to see the maker's own name on that label.</p>
-<p>In our Merter office, brand strategy, export and support regulations are handled side by side. The person who prepares your file also visits your workshop and sees your collection.</p>
+<p>In our Beyoğlu office, brand strategy, export and support regulations are handled side by side. The person who prepares your file also visits your workshop and sees your collection.</p>
 <h2>Who do we work with?</h2>
 <ul>
 <li>Womenswear, menswear and childrenswear brands</li>
@@ -218,7 +219,7 @@ export const SEED: Seed[] = [
   galeri(6, { baslik: L("Defile", "On the runway"), aciklama: L("Yurt dışı tanıtımının en görünür adımı.", "The most visible step of promotion abroad."), gorsel: g("galeri-defile"), video: "" }),
   galeri(7, { baslik: L("Mağaza vitrini", "Shop window"), aciklama: L("Markanın yabancı bir caddede verdiği ilk söz.", "A brand's first promise on a foreign street."), gorsel: g("galeri-vitrin"), video: "" }),
   galeri(8, { baslik: L("Askıdaki koleksiyon", "The collection on the rail"), aciklama: L("Etikette üreticinin kendi adı.", "The maker's own name on the label."), gorsel: g("galeri-koleksiyon"), video: "" }),
-  galeri(9, { baslik: L("Tanıtım filmimiz", "Our introductory film"), aciklama: L("Atölyeden yurt dışındaki mağazaya giden bir markanın hikâyesi.", "The story of a brand travelling from the workshop to a store abroad."), gorsel: "", video: "" }),
+  galeri(9, { baslik: L("Tanıtım filmimiz", "Our introductory film"), aciklama: L("Atölyeden yurt dışındaki mağazaya giden bir markanın hikâyesi.", "The story of a brand travelling from the workshop to a store abroad."), gorsel: "", video: FILM }),
 
   makale(1, {
     baslik: L("Hazır giyim markaları Turquality'ye nasıl hazırlanır?", "How can ready-to-wear brands prepare for Turquality?"),

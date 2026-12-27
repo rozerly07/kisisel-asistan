@@ -32,7 +32,7 @@ export const TYPES: Record<ItemType, TypeDef> = {
       { key: "bolum_baslik", label: "Metin bölümünün başlığı", kind: "text", loc: true, only: ["anasayfa", "kurumsal"] },
       { key: "metin", label: "Sayfa metni", kind: "rich", loc: true, help: "Başlık, liste ve tablo ekleyebilirsiniz." },
       image, alt,
-      { key: "video", label: "Tanıtım videosunun YouTube linki", kind: "url", only: ["anasayfa"], help: "Boş bırakılırsa video bölümü sitede görünmez." },
+      { key: "video", label: "Video bağlantısı", kind: "url", loc: true, only: ["anasayfa"], help: "Göstermek istediğiniz videonun bağlantısını yapıştırın. İkisi de boşsa video bölümü sitede görünmez." },
       { key: "video_baslik", label: "Video bölümünün başlığı", kind: "text", loc: true, only: ["anasayfa"] },
       { key: "video_metin", label: "Video açıklaması", kind: "textarea", loc: true, only: ["anasayfa"] },
     ],
@@ -59,12 +59,12 @@ export const TYPES: Record<ItemType, TypeDef> = {
   },
   galeri: {
     title: "Galeri", one: "galeri öğesi", titleKey: "baslik", fixed: false,
-    intro: "Galerideki fotoğraf ve videolar. YouTube linki girilen öğe video olarak gösterilir.",
+    intro: "Galerideki fotoğraf ve videolar. Video adresi girilen öğe video olarak gösterilir.",
     fields: [
       { key: "baslik", label: "Başlık", kind: "text", loc: true, required: true },
       { key: "aciklama", label: "Açıklama", kind: "textarea", loc: true, required: true },
       image,
-      { key: "video", label: "YouTube linki (yalnızca video için)", kind: "url" },
+      { key: "video", label: "Video bağlantısı", kind: "url", loc: true, help: "Video ekliyorsanız bağlantısını yapıştırın. Fotoğraf ekliyorsanız boş bırakın." },
     ],
   },
   makale: {
@@ -91,7 +91,7 @@ export const TYPES: Record<ItemType, TypeDef> = {
       { key: "saatler", label: "Çalışma saatleri", kind: "text", loc: true },
       { key: "telefon", label: "Telefon", kind: "text", required: true },
       { key: "eposta", label: "E-posta", kind: "text", help: "Boş bırakılırsa sitede görünmez." },
-      { key: "harita", label: "Haritada gösterilecek yer", kind: "text", required: true, help: "Google Haritalar'da aratılan metin. Örnek: Merter, Güngören, İstanbul" },
+      { key: "harita", label: "Haritada gösterilecek yer", kind: "text", required: true, help: "Google Haritalar'da aratılan metin. Örnek: İstanbul Modern, Beyoğlu, İstanbul" },
       { key: "dipnot", label: "Alt bilgi notu", kind: "text", loc: true },
     ],
   },
@@ -125,6 +125,17 @@ export function slugify(s: string) {
   const map: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
   return s.replace(/İ/g, "i").toLowerCase().replace(/[çğıöşü]/g, (c) => map[c])
     .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/['’®]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90);
+}
+/** Makalenin adresi o dildeki başlığından oluşur. */
+export const articleSlug = (a: Item, lang: Lang) => slugify(t(a.data, "baslik", lang)) || String(a.id);
+export const articleHref = (a: Item, lang: Lang) => `${pageHref("makaleler", lang)}/${articleSlug(a, lang)}`;
+
+export type VideoSource = { kind: "youtube"; id: string } | { kind: "file"; src: string };
+/** YouTube linkini ya da sitenin kendi video dosyasını (/video/ad.mp4) tanır. */
+export function videoSource(value: string): VideoSource | null {
+  if (/^\/video\/[\w-]+\.(mp4|webm)$/.test(value)) return { kind: "file", src: value };
+  const id = youtubeId(value);
+  return id ? { kind: "youtube", id } : null;
 }
 export function youtubeId(url: string): string | null {
   const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})(?![\w-])/);

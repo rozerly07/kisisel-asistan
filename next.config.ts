@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
+  devIndicators: false,
   experimental: { agentUpgrade: false },
   async redirects() {
     return [{ source: "/", destination: "/tr", permanent: false }];

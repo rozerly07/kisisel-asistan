@@ -1,10 +1,10 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { listItems } from "./db";
+import { DATA_VERSION, listItems } from "./db";
 import { SEED } from "./seed";
 import type { Data, Item, ItemType, PageSlug } from "./schema";
 
-const cached = unstable_cache(() => listItems(), ["content"], { tags: ["content"], revalidate: 3600 });
+const cached = unstable_cache(() => listItems(), [`icerik-${DATA_VERSION}`], { tags: ["content"], revalidate: 3600 });
 
 export type Content = { of: (type: ItemType) => Item[]; page: (slug: PageSlug) => Data; settings: Data };
 

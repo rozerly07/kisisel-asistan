@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { checkPassword, authConfigured, endSession, requireAdmin, startSession, visitorKey } from "@/lib/auth";
 import { attempts, db, listItems } from "@/lib/db";
 import { cleanHtml } from "@/lib/html";
-import { isType, slugify, t, TYPES, youtubeId, type Data } from "@/lib/schema";
+import { isType, slugify, t, TYPES, videoSource, type Data } from "@/lib/schema";
 
 export type LoginState = { error?: string; user?: string };
 export async function login(_: LoginState, form: FormData): Promise<LoginState> {
@@ -41,7 +41,7 @@ export async function saveItem(_: SaveState, form: FormData): Promise<SaveState>
       return f.kind === "rich" ? cleanHtml(raw) : raw;
     });
     if (f.required && vals.some((v) => !v)) return { error: `"${f.label}" alanı${f.loc ? " iki dilde de" : ""} doldurulmalı.` };
-    if (f.kind === "url" && vals[0] && !youtubeId(vals[0])) return { error: "YouTube linki tanınmadı. Örnek: https://www.youtube.com/watch?v=..." };
+    if (f.kind === "url" && vals.some((v) => v && !videoSource(v))) return { error: "Bu video bağlantısı açılamadı. Videoyu YouTube'da açıp Paylaş düğmesindeki bağlantıyı kopyalayın ve buraya yapıştırın." };
     if (f.kind === "image" && vals[0] && !/^\/(media|gorseller)\/[\w.-]+$/.test(vals[0])) return { error: "Fotoğraf adresi geçersiz." };
     data[f.key] = f.loc ? { tr: vals[0], en: vals[1] } : vals[0];
   }

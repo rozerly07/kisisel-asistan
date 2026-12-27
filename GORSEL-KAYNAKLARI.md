@@ -4,7 +4,7 @@ Fotoğraflar Pexels lisansıyla (ücretsiz, atıf zorunlu değil) kullanılmış
 
 | Dosya | Pexels sayfası | Fotoğrafçı (kullanıcı adı) |
 |---|---|---|
-| anasayfa.jpg | [Pile of Threads](https://www.pexels.com/photo/3563554/) | Pexels sayfasında |
+| anasayfa.jpg (bağlantı paylaşılınca çıkan önizleme) | [Pile of Threads](https://www.pexels.com/photo/3563554/) | Pexels sayfasında |
 | kurumsal.jpg | [A team of fashion designers](https://www.pexels.com/photo/9850411/) | ron-lach |
 | hizmet-on-degerlendirme.jpg | [Designers collaborating on fashion sketches](https://www.pexels.com/photo/36730527/) | silverkblack |
 | hizmet-basvuru.jpg | [Businesswoman working with documents](https://www.pexels.com/photo/5668494/) | sora-shimazaki |
@@ -21,5 +21,7 @@ Fotoğraflar Pexels lisansıyla (ücretsiz, atıf zorunlu değil) kullanılmış
 | makale-pazar.jpg | [Colorful fabrics stacked](https://www.pexels.com/photo/18359538/) | muhammed-zeya |
 | danisman-2.jpg | [Confident man in modern office](https://www.pexels.com/photo/37409445/) | wolrider |
 | danisman-3.jpg | [Woman in a business suit smiling](https://www.pexels.com/photo/27086922/) | helenalopes |
+
+Anasayfadaki ipek kumaş görseli (anasayfa-ipek.webp) bu proje için bilgisayarda üretilmiştir.
 
 Logo Roze Danışmanlık için özgün olarak tasarlanmıştır.

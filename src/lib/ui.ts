@@ -8,7 +8,7 @@ const tr = {
   privacy: "Bilgileriniz yalnızca size dönüş yapmak için kullanılır.",
   sent: "Mesajınız bize ulaştı. Teşekkür ederiz.", errFields: "Ad soyad, geçerli bir e-posta ve en az 10 karakterlik bir mesaj yazın.",
   errMany: "Kısa sürede çok fazla mesaj gönderildi. Lütfen bir saat sonra yeniden deneyin.", errServer: "Mesaj gönderilemedi. Lütfen biraz sonra yeniden deneyin.",
-  nfTitle: "Bu sayfayı bulamadık", nfText: "Adres değişmiş ya da yanlış yazılmış olabilir.", nfHome: "Anasayfaya dönün", mainNav: "Ana menü", home: "anasayfa",
+  nfTitle: "Bu sayfayı bulamadık", nfText: "Adres değişmiş ya da yanlış yazılmış olabilir.", nfHome: "Anasayfaya dönün", mainNav: "Ana menü", home: "anasayfa", toTop: "Sayfanın başına dön",
 };
 const en: typeof tr = {
   skip: "Skip to content", menu: "Menu", close: "Close", other: "Türkçe", contactCta: "Get in touch", servicesCta: "See our services",
@@ -19,6 +19,6 @@ const en: typeof tr = {
   privacy: "Your details are only used to reply to you.",
   sent: "We have received your message. Thank you.", errFields: "Please enter your name, a valid email address and a message of at least 10 characters.",
   errMany: "Too many messages were sent in a short time. Please try again in an hour.", errServer: "Your message could not be sent. Please try again shortly.",
-  nfTitle: "We could not find this page", nfText: "The address may have changed or been mistyped.", nfHome: "Back to the home page", mainNav: "Main menu", home: "home",
+  nfTitle: "We could not find this page", nfText: "The address may have changed or been mistyped.", nfHome: "Back to the home page", mainNav: "Main menu", home: "home", toTop: "Back to top",
 };
 export const UI: Record<Lang, typeof tr> = { tr, en };
