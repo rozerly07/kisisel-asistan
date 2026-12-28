@@ -7,7 +7,7 @@
 | Hazırlayan | Rozerin Aktaş |
 | Konu | 2. Turquality danışmanlığı web sitesi |
 | Alt seçenek | 1. Tekstil ve hazır giyim |
-| Canlı site | Yayına alınınca buraya eklenecek |
+| Canlı site | https://roze-consultancy.vercel.app |
 | Yapay zekâ aracı | Claude (Claude Code) |
 
 Roze Danışmanlık, kendi markasıyla yurt dışında büyümek isteyen tekstil ve hazır giyim üreticilerine Turquality danışmanlığı veren, bu proje için kurgulanmış bir firmadır. Proje iki parçadan oluşur: firmanın Türkçe ve İngilizce web sitesi ve bu sitenin içeriklerini yöneten, projeye özel yazılmış bir yönetim paneli. Hazır bir içerik yönetim sistemi (WordPress, Joomla, Drupal vb.) kullanılmamıştır.

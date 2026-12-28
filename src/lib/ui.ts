@@ -6,7 +6,7 @@ const tr = {
   category: "Kategori", tags: "Etiketler", readArticle: "Yazıyı okuyun", back: "Tüm makaleler", video: "Video", watch: "Videoyu oynat",
   formTitle: "Bize yazın", name: "Ad soyad", company: "Marka veya firma", message: "Mesajınız", optional: "isteğe bağlı", send: "Gönder", sending: "Gönderiliyor",
   privacy: "Bilgileriniz yalnızca size dönüş yapmak için kullanılır.",
-  sent: "Mesajınız bize ulaştı. Teşekkür ederiz.", errFields: "Ad soyad, geçerli bir e-posta ve en az 10 karakterlik bir mesaj yazın.",
+  sent: "Mesajınız bize ulaştı. Teşekkür ederiz.", sendAgain: "Tekrar mesaj gönder", errFields: "Ad soyad, geçerli bir e-posta ve en az 10 karakterlik bir mesaj yazın.",
   errMany: "Kısa sürede çok fazla mesaj gönderildi. Lütfen bir saat sonra yeniden deneyin.", errServer: "Mesaj gönderilemedi. Lütfen biraz sonra yeniden deneyin.",
   nfTitle: "Bu sayfayı bulamadık", nfText: "Adres değişmiş ya da yanlış yazılmış olabilir.", nfHome: "Anasayfaya dönün", mainNav: "Ana menü", home: "anasayfa", toTop: "Sayfanın başına dön",
 };
@@ -17,7 +17,7 @@ const en: typeof tr = {
   category: "Category", tags: "Tags", readArticle: "Read the article", back: "All articles", video: "Video", watch: "Play video",
   formTitle: "Write to us", name: "Full name", company: "Brand or company", message: "Your message", optional: "optional", send: "Send", sending: "Sending",
   privacy: "Your details are only used to reply to you.",
-  sent: "We have received your message. Thank you.", errFields: "Please enter your name, a valid email address and a message of at least 10 characters.",
+  sent: "We have received your message. Thank you.", sendAgain: "Send another message", errFields: "Please enter your name, a valid email address and a message of at least 10 characters.",
   errMany: "Too many messages were sent in a short time. Please try again in an hour.", errServer: "Your message could not be sent. Please try again shortly.",
   nfTitle: "We could not find this page", nfText: "The address may have changed or been mistyped.", nfHome: "Back to the home page", mainNav: "Main menu", home: "home", toTop: "Back to top",
 };
